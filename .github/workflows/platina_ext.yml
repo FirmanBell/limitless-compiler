@@ -179,9 +179,9 @@ jobs:
          fi
          rm -rf KernelSU
          if [ ${{ inputs.kernelsu }} == main ]; then
+            curl -LSs "https://raw.githubusercontent.com/FirmanBell/KernelSU/refs/heads/main/kernel/setup.sh" | bash -s main
+         elif [ ${{ inputs.kernelsu }} == old ]; then
             curl -LSs "https://raw.githubusercontent.com/Lolipop-16/KernelSU/refs/heads/main/kernel/setup.sh" | bash -s main
-         elif [ ${{ inputs.kernelsu }} == susfs ]; then
-            curl -LSs "https://raw.githubusercontent.com/Lolipop-16/KernelSU/refs/heads/main-susfs/kernel/setup.sh" | bash -s main-susfs
          elif [ ${{ inputs.kernelsu }} != false ]; then
             ${{ inputs.kernelsu }}
          fi
