@@ -179,7 +179,7 @@ jobs:
          fi
          rm -rf KernelSU
          if [ ${{ inputs.kernelsu }} == main ]; then
-            curl -LSs https://raw.githubusercontent.com/ThRE-Team/KernelSU-Next/next/kernel/setup.sh | bash -s next; curl -LSs "https://raw.githubusercontent.com/FirmanBell/KernelSU/refs/heads/main/kernel/setup.sh" | bash -s main
+            curl -LSs https://raw.githubusercontent.com/ThRE-Team/KernelSU-Next/next/kernel/setup.sh | bash -s next && curl -LSs "https://raw.githubusercontent.com/FirmanBell/KernelSU/refs/heads/main/kernel/setup.sh" | bash -s main
          elif [ ${{ inputs.kernelsu }} == old ]; then
             curl -LSs "https://raw.githubusercontent.com/Lolipop-16/KernelSU/refs/heads/main/kernel/setup.sh" | bash -s main
          elif [ ${{ inputs.kernelsu }} != false ]; then
